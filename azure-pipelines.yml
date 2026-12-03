@@ -4,7 +4,7 @@ trigger:
   batch: true
   branches:
     include:
-      - main
+      - lab1
 
 pr: none
 
@@ -36,10 +36,10 @@ stages:
   - stage: PublishImage
     displayName: Build, tag, and publish Docker image
     dependsOn: BuildAndTest
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/lab1'))
     jobs:
       - job: DockerHub
-        displayName: Publish latest to Docker Hub
+        displayName: Publish lab1 to Docker Hub
         steps:
           - checkout: self
 
@@ -64,16 +64,16 @@ stages:
 
           - bash: |
               set -euo pipefail
-              docker tag "karazin-ci-cd-ci:$BUILD_ID" "$DOCKER_HUB_REPOSITORY:latest"
-            displayName: Tag image as latest
+              docker tag "karazin-ci-cd-ci:$BUILD_ID" "$DOCKER_HUB_REPOSITORY:lab1"
+            displayName: Tag image as lab1
             env:
               BUILD_ID: $(Build.BuildId)
               DOCKER_HUB_REPOSITORY: $(dockerHubRepository)
 
           - task: Docker@2
-            displayName: Push latest to Docker Hub
+            displayName: Push lab1 to Docker Hub
             inputs:
               command: push
               containerRegistry: docker-hub
               repository: $(dockerHubRepository)
-              tags: latest
+              tags: lab1
