@@ -2,7 +2,7 @@ name: Analyze
 
 on:
   push:
-    branches: [main, 'feature/*', 'bugfix/*']
+    branches: [main, lab2, 'feature/*', 'bugfix/*']
     paths-ignore:
       - 'docs/**'
       - 'README.md'

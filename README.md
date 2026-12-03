@@ -149,7 +149,7 @@ pipeline. Set the pipeline variable `dockerHubRepository` to your
 
 ## GitHub Actions CI — build, test, and Docker publication
 
-The `CI` workflow runs on pushes to `main`, `feature/*`, and `bugfix/*`.
+The `CI` workflow runs on pushes to `lab2`, `main`, `feature/*`, and `bugfix/*`.
 Changes limited to `docs/**` and the root `README.md` are ignored. A push that
 also changes application code still runs CI. Analysis and formatting workflows
 use the same push filters and retain checks for pull requests targeting `main`.

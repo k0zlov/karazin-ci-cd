@@ -24,7 +24,7 @@ not the secrets. Enter tokens only in GitHub Secrets.
 | Requirement | Implementation |
 | --- | --- |
 | `build-n-test` job | `.github/workflows/ci.yml`: restore dependencies, `dart build cli`, then `dart test` |
-| Branch triggers | Pushes to `main`, `feature/*`, and `bugfix/*` |
+| Branch triggers | Pushes to `lab2`, `main`, `feature/*`, and `bugfix/*` |
 | Documentation exclusions | `paths-ignore` excludes `docs/**` and the root `README.md` |
 | `docker-pack-n-push` job | Calls the reusable workflow after `build-n-test` succeeds |
 | Reusable workflow | `.github/workflows/docker-pack-n-push.yml`, triggered by `workflow_call` |
@@ -53,7 +53,7 @@ After configuring the variable and secrets, commit and push the workflow changes
 
 1. Push a code or workflow change to `main`. Both jobs should pass, and Docker Hub
    should receive the `latest` tag.
-2. Push a code change to `feature/ci-check` or `bugfix/ci-check`. The run should
+2. Push a code change to `lab2`, `feature/ci-check`, or `bugfix/ci-check`. The run should
    contain an artifact named `docker-image-<run-id>-<attempt>`. Login and push
    should be skipped.
 3. Push only changes to `docs/**` and/or the root `README.md`. CI, Analyze, and
