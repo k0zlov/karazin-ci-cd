@@ -157,7 +157,7 @@ pipeline. Set the pipeline variable `dockerHubRepository` to your
 ## GitHub Actions CI — build, test, and Docker publication
 
 The **Backend (Serverpod) → Docker Hub** workflow
-(`backend-docker-hub.yml`) runs on pushes to `main`,
+(`backend-docker-hub.yml`) runs on pushes to `lab4`, `main`,
 `feature/*`, and `bugfix/*`.
 Changes limited to `docs/**` and the root `README.md` are ignored. A push that
 also changes application code still runs CI. Analysis and formatting workflows
@@ -312,7 +312,8 @@ entire lab cluster, including its local PostgreSQL volume.
 
 ### GitHub Actions artifact
 
-The [Helm Chart workflow](.github/workflows/helm-chart.yml) runs strict linting,
+Push chart or Helm workflow changes to `lab4` to run the
+[Helm Chart workflow](.github/workflows/helm-chart.yml). It runs strict linting,
 renders the manifests, packages the chart, and uploads
 `karazin-ci-cd-0.1.0.tgz` as the `karazin-ci-cd-helm-chart` run artifact. Open
 the workflow run in GitHub Actions and download the artifact ZIP. Extract it
