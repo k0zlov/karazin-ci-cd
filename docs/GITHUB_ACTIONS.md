@@ -15,10 +15,6 @@ repository name: `<namespace>/karazin-ci-cd`. Do not include a URL scheme or tag
 Use the actual namespace only in the repository settings, never in documentation
 or committed configuration.
 
-The Azure DevOps `docker-hub` service connection does not share its credentials
-with GitHub Actions. Feature and bugfix builds need the repository variable but
-not the secrets. Enter tokens only in GitHub Secrets.
-
 ## Workflow structure and assignment requirements
 
 | Requirement | Implementation |
@@ -37,11 +33,6 @@ The `repository` input receives `vars.DOCKERHUB_REPOSITORY`. The default tag is
 `latest`, the build context is `.` (the workspace root), and the Dockerfile is
 `karazin_ci_cd_server/Dockerfile`. The root context includes `pubspec.lock`.
 
-The previous `tests.yml` is replaced by `ci.yml` to avoid duplicate unit tests.
-Analyze and Format remain enabled with matching push/path filters and checks on
-pull requests targeting main. If branch protection requires the old `Tests / test`
-status, select the new `build-n-test` check after the first workflow run.
-
 Path filters skip a workflow only when every changed file matches an exclusion.
 A push containing application changes and README changes still runs CI.
 `feature/*` matches `feature/tasks`, but not `feature/team/tasks`. The image CI
@@ -56,8 +47,7 @@ After configuring the variable and secrets, commit and push the workflow changes
 2. Push a code change to `lab2`, `feature/ci-check`, or `bugfix/ci-check`. The run should
    contain an artifact named `docker-image-<run-id>-<attempt>`. Login and push
    should be skipped.
-3. Push only changes to `docs/**` and/or the root `README.md`. CI, Analyze, and
-   Format should not run.
+3. Push only changes to `docs/**` and/or the root `README.md`. the CI workflow should be skipped.
 
 Download and extract the artifact ZIP from the Actions run. Load the image:
 
@@ -69,11 +59,6 @@ docker image inspect '<namespace>/karazin-ci-cd:latest'
 Replace the namespace placeholder locally with the configured repository value.
 The artifact contains a complete Docker image. Running the application still
 requires PostgreSQL and database connection settings.
-
-The Azure pipeline from the previous assignment remains enabled independently.
-It can also publish `latest` on main and does not use the GitHub path filters.
-If only GitHub CI is required, disable automatic runs in Azure DevOps while
-preserving the previous assignment's pipeline file.
 
 ## References
 
