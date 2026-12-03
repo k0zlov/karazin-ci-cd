@@ -21,8 +21,9 @@ jobs:
     uses: ./.github/workflows/docker-hub-publish-and-archive.yml
     with:
       repository: ${{ vars.DOCKERHUB_REPOSITORY && format('{0}-flutter', vars.DOCKERHUB_REPOSITORY) || '' }}
+      tag: ${{ github.ref_name == 'lab4' && 'lab4' || 'latest' }}
       context: karazin_ci_cd_flutter
       dockerfile: karazin_ci_cd_flutter/Dockerfile
     secrets:
-      DOCKERHUB_USERNAME: ${{ github.ref == 'refs/heads/main' && secrets.DOCKERHUB_USERNAME || '' }}
-      DOCKERHUB_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.DOCKERHUB_TOKEN || '' }}
+      DOCKERHUB_USERNAME: ${{ (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/lab4') && secrets.DOCKERHUB_USERNAME || '' }}
+      DOCKERHUB_TOKEN: ${{ (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/lab4') && secrets.DOCKERHUB_TOKEN || '' }}
