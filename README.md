@@ -130,7 +130,7 @@ name, these tests do not start a server or require a database or Docker.
 | Requirement | Implementation in `karazin_ci_cd_server/Dockerfile` |
 | --- | --- |
 | Builds the application | `dart pub get`, then `dart build cli --target bin/main.dart --output build` |
-| Produces a runnable image | Multi-stage build copies the compiled bundle, runtime, configuration, web resources, migrations, and protocol metadata into the final image |
+| Produces a runnable image | Multi-stage build copies the compiled bundle, runtime, configuration, migrations, and protocol metadata into the final image |
 | Exposes the web-service port | `EXPOSE 8082` (also 8080 and 8081); Compose publishes `127.0.0.1:8082:8082` for local REST access |
 | Starts the application on container start | `ENTRYPOINT` executes `./bin/server`, with run mode and other settings from environment variables |
 
@@ -143,43 +143,31 @@ the [Serverpod hosting documentation](https://docs.serverpod.dev/deployments/cus
 Validation: `docker compose config --quiet` and `docker compose build` passed.
 Container startup and HTTP requests have not yet been tested with this Compose setup.
 
-## Azure DevOps CI/CD — assignments №4 and №5
-
-The root `azure-pipelines.yml` builds the Dart application, runs unit tests, then
-builds, tags, and pushes the application image to Docker Hub as `latest` after a
-push to `main`. Publishing requires a successful build and test run.
-
-Follow the [Azure DevOps setup guide](docs/AZURE_DEVOPS.md) to create the Docker
-Hub repository, Azure DevOps project, `docker-hub` service connection, and GitHub
-pipeline. Set the pipeline variable `dockerHubRepository` to your
-`<namespace>/karazin-ci-cd`. Store the Docker Hub token in the service connection.
-
 ## GitHub Actions CI — build, test, and Docker publication
 
 The **Backend (Serverpod) → Docker Hub** workflow
 (`backend-docker-hub.yml`) runs on pushes to `lab4`, `main`,
 `feature/*`, and `bugfix/*`.
 Changes limited to `docs/**` and the root `README.md` are ignored. A push that
-also changes application code still runs CI. Analysis and formatting workflows
-use the same push filters and retain checks for pull requests targeting `main`.
+also changes application code still runs CI.
 
 - `build-n-test` builds the server with Dart 3.12.2 and runs unit tests.
 - After backend tests pass, `docker-hub-publish-and-archive.yml` builds the image,
-  publishes it on `main`, and saves an archive in GitHub Actions.
+  and the separate migrations image, publishes both on `main`, and saves
+  the archives in GitHub Actions.
 - **Frontend (Flutter Web) → Docker Hub** (`frontend-docker-hub.yml`) calls
   the same reusable workflow with `karazin_ci_cd_flutter/` as the build context.
 - On `main`, Docker Hub receives `latest` and `sha-<commit-sha>` tags for
-  `<namespace>/karazin-ci-cd` and `<namespace>/karazin-ci-cd-flutter`.
-- GitHub Actions Artifacts retains `karazin-ci-cd-docker-image.tar.gz` or
-  `karazin-ci-cd-flutter-docker-image.tar.gz` for seven days after each successful build.
+  `<namespace>/karazin-ci-cd`, `<namespace>/karazin-ci-cd-flutter`, and
+  `<namespace>/karazin-ci-cd-migrations`.
+- GitHub Actions Artifacts retains the backend, frontend, and migrations
+  image archives for seven days after each successful build.
 
 Set the Actions repository variable `DOCKERHUB_REPOSITORY` to
 `<namespace>/karazin-ci-cd`. Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` to the repository's **Settings →
 Secrets and variables → Actions → New repository secret** before the first main
-run. The token needs write access to both Docker Hub repositories. See the
-[GitHub Actions setup and verification guide](docs/GITHUB_ACTIONS.md).
-The Azure pipeline from the previous lab can also publish the backend's
-`latest` tag on pushes to `main`.
+run. The token needs write access to the backend, frontend, and migrations repositories.
+Pushes to `lab4` build image archives for GitHub Actions Artifacts.
 
 ## Lab 4, assignment 3 — Kubernetes and Helm
 
