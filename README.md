@@ -123,7 +123,7 @@ name, these tests do not start a server or require a database or Docker.
 | Requirement | Implementation in `karazin_ci_cd_server/Dockerfile` |
 | --- | --- |
 | Builds the application | `dart pub get`, then `dart build cli --target bin/main.dart --output build` |
-| Produces a runnable image | Multi-stage build copies the compiled bundle, runtime, configuration, web resources, migrations, and protocol metadata into the final image |
+| Produces a runnable image | Multi-stage build copies the compiled bundle, runtime, configuration, migrations, and protocol metadata into the final image |
 | Exposes the web-service port | `EXPOSE 8082` (also 8080 and 8081); Compose publishes `127.0.0.1:8082:8082` for local REST access |
 | Starts the application on container start | `ENTRYPOINT` executes `./bin/server`, with run mode and other settings from environment variables |
 

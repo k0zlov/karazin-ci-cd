@@ -12,3 +12,4 @@
 **/config/passwords.yaml
 **/config/firebase_service_account_key.json
 **/docker-compose.yaml
+**/.secrets
