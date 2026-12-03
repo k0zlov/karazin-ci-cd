@@ -1,0 +1,3 @@
+/.secrets/
+/karazin_ci_cd_flutter/build/
+*.iml
