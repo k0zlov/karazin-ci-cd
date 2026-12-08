@@ -70,7 +70,7 @@ migrations:
 
 ingress:
   enabled: true
-  className: traefik
+  className: nginx
   host: localhost
   publicScheme: http
   publicPort: 18080
