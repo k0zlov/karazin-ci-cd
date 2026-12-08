@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: backup-inspector
+  namespace: demo
+spec:
+  containers:
+    - name: postgres-client
+      image: postgres:16-alpine
+      command: ["sleep", "infinity"]
+      envFrom:
+        - secretRef:
+            name: users-db-connection
+      volumeMounts:
+        - name: backups
+          mountPath: /backups
+  volumes:
+    - name: backups
+      persistentVolumeClaim:
+        claimName: postgres-backups
